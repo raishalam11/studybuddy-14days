@@ -26,9 +26,9 @@ I tested each model using three different personalities:
 
 | Model | Patient Teacher | Strict Examiner | Cricket Friend | Avg. Quality | Avg. Time |
 |---|---:|---:|---:|---:|---:|
-| Groq Large | 5/5 | 5/5 | 4.5/5 | 4.83/5 | 1.16 sec |
-| Groq Small | 4.5/5 | 5/5 | 4.5/5 | 4.67/5 | 0.89 sec |
-| Ollama Llama 3.2 | 4/5 | 3.5/5 | 4/5 | 3.83/5 | 36.33 sec |
+| Groq Large | 5/5 | 5/5 | 4.5/5 | 4.83/5 | 1.89 sec |
+| Groq Small | 4.5/5 | 5/5 | 4.5/5 | 4.67/5 | 0.70 sec |
+| Ollama Llama 3.2 | 4/5 | 3.5/5 | 4/5 | 3.83/5 | 2.08 sec |
 
 ## 🔍 Key Observations
 
@@ -57,6 +57,6 @@ This experiment gave me a better understanding of model selection and will help 
 
 ## 🔗 Project Repository
 
-[Explore StudyBuddy on GitHub](YOUR_GITHUB_REPOSITORY_LINK)
+[Explore StudyBuddy on GitHub]([YOUR_GITHUB_REPOSITORY_LINK](https://github.com/raishalam11/studybuddy-14days/))
 
 **#14DaysOfAIAgents #IndianDataClub #Codebasics #GenerativeAI #LLM #Groq #Ollama #LangChain #Python #AIEngineering**
