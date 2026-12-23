@@ -1,0 +1,6 @@
+langchain
+langchain-google-genai
+langchain-groq
+langchain-ollama
+python-dotenv
+groq
