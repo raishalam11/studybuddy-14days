@@ -1,7 +1,13 @@
 import streamlit as st
 
 from studybuddy.chat import StudyBuddyChat
-from studybuddy.chains import study_chain, make_flashcards
+from studybuddy.chains import (
+    study_chain,
+    make_flashcards,
+    summarize_stuff,
+    summarize_map_reduce
+)
+from studybuddy.loaders import load_all
 
 
 # Page Configuration
@@ -10,6 +16,12 @@ st.set_page_config(
     page_icon="📚",
     layout="wide"
 )
+
+
+# Load Documents
+@st.cache_data
+def get_documents():
+    return load_all()
 
 
 # Initialize Session State
@@ -21,6 +33,9 @@ if "explanation" not in st.session_state:
 
 if "flashcards" not in st.session_state:
     st.session_state.flashcards = None
+
+if "summary" not in st.session_state:
+    st.session_state.summary = None
 
 
 # Application Header
@@ -62,6 +77,7 @@ with st.sidebar:
         st.session_state.chatbot.clear_history()
         st.session_state.explanation = None
         st.session_state.flashcards = None
+        st.session_state.summary = None
 
         st.rerun()
 
@@ -105,10 +121,66 @@ if flashcard_button:
                 st.error(f"Error generating flashcards: {e}")
 
 
+# Document Summarizer
+st.divider()
+st.header("📄 Document Summarizer")
+
+try:
+    documents = get_documents()
+
+    if documents:
+
+        document_names = [
+            doc.get("source", doc.get("filename", f"Document {i + 1}"))
+            for i, doc in enumerate(documents)
+        ]
+
+        selected_name = st.selectbox(
+            "Choose a document",
+            document_names
+        )
+
+        selected_index = document_names.index(selected_name)
+        selected_document = documents[selected_index]
+
+        method = st.radio(
+            "Summarization Method",
+            ["Stuff", "Map-Reduce"],
+            horizontal=True
+        )
+
+        if st.button("✨ Summarize Document"):
+
+            with st.spinner("Analyzing document and generating summary..."):
+
+                try:
+                    content = selected_document["content"]
+
+                    if method == "Stuff":
+                        result = summarize_stuff(content)
+                    else:
+                        result = summarize_map_reduce(content)
+
+                    st.session_state.summary = result
+
+                except Exception as e:
+                    st.error(f"Summarization failed: {e}")
+
+        if st.session_state.summary:
+            st.subheader("📝 Document Summary")
+            st.markdown(st.session_state.summary)
+
+    else:
+        st.info("No documents found in daily/data.")
+
+except Exception as e:
+    st.error(f"Could not load documents: {e}")
+
+
 # Main Chat Interface
+st.divider()
 st.subheader("💬 Chat with StudyBuddy")
 
-# Display Chat History
 for message in st.session_state.chatbot.get_history():
 
     if message.type == "system":
@@ -144,9 +216,7 @@ if user_input:
 if st.session_state.explanation:
 
     st.divider()
-
     st.subheader("🧠 Topic Explanation")
-
     st.markdown(st.session_state.explanation)
 
 
@@ -154,7 +224,6 @@ if st.session_state.explanation:
 if st.session_state.flashcards:
 
     st.divider()
-
     st.subheader("📚 Your Flashcards")
 
     for index, card in enumerate(
@@ -164,7 +233,6 @@ if st.session_state.flashcards:
         with st.expander(f"Flashcard {index}: {card.question}"):
 
             st.markdown("**Answer:**")
-
             st.write(card.answer)
 
 

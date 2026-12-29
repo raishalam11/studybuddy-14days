@@ -58,3 +58,33 @@ Instructions:
 - Ensure questions test understanding of the topic.
 - Avoid ambiguous questions.
 """
+
+SUMMARIZE_TEMPLATE = """
+Summarize the following document clearly.
+Include:
+- Main concepts
+- Important points
+- Key definitions
+- Examples where relevant
+
+Document:
+{text}
+"""
+
+MAP_TEMPLATE = """
+Extract the important concepts, facts, definitions and key points
+from this section of a document.
+
+Section:
+{text}
+"""
+
+REDUCE_TEMPLATE = """
+Combine the following section summaries into one well-organized,
+easy-to-understand summary.
+
+Remove repeated information and preserve all important concepts.
+
+Section summaries:
+{text}
+"""
