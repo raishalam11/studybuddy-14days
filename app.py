@@ -1,5 +1,5 @@
 import streamlit as st
-
+from studybuddy.rag import rag_chain
 from studybuddy.chat import StudyBuddyChat
 from studybuddy.chains import (
     study_chain,
@@ -176,6 +176,52 @@ try:
 except Exception as e:
     st.error(f"Could not load documents: {e}")
 
+# Ask My Notes - RAG Feature
+st.divider()
+st.header("📖 Ask My Notes")
+
+st.caption(
+    "Ask questions based on your uploaded study materials."
+)
+
+notes_question = st.text_input(
+    "What would you like to know?",
+    key="notes_question",
+    placeholder="e.g. What is reinforcement learning?"
+)
+
+if st.button("🔍 Search My Notes"):
+
+    if not notes_question.strip():
+        st.warning("Please enter a question.")
+
+    else:
+        with st.spinner("Searching your notes..."):
+
+            try:
+                result = rag_chain(notes_question)
+
+                st.subheader("Answer")
+                st.write(result["answer"])
+
+                with st.expander("📚 View Sources"):
+
+                    for doc in result["sources"]:
+
+                        st.write(
+                            f"**Source:** "
+                            f"{doc.metadata.get('source', 'Unknown')} "
+                        )
+
+                        st.write(
+                            f"**Page:** "
+                            f"{doc.metadata.get('page', 'Unknown')}"
+                        )
+
+                        st.write("---")
+
+            except Exception as e:
+                st.error(f"RAG error: {e}")
 
 # Main Chat Interface
 st.divider()
