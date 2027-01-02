@@ -132,7 +132,7 @@ A few additional things I learned while building and testing the agent:
 
 The exported n8n workflow is available at:
 
-`n8n/day13-studybuddy-agent.json`
+`n8n/Day13 n8n_AI_Agent.json`
 
 ## Key Takeaways
 
