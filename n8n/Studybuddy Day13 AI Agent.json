@@ -1,0 +1,159 @@
+{
+  "name": "Studybuddy Day13 AI Agent",
+  "nodes": [
+    {
+      "parameters": {
+        "options": {}
+      },
+      "id": "fab237ed-94d5-4563-97c9-47961cfe0eb8",
+      "name": "Chat Trigger",
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.5,
+      "position": [
+        0,
+        112
+      ],
+      "webhookId": "9cae7575-b005-454e-ba8a-d8fc7bd7c738"
+    },
+    {
+      "parameters": {
+        "options": {
+          "systemMessage": "You are StudyBuddy, a friendly and concise study assistant for students.\nRemember what topic the student says they are studying and use it as context.\nTools: use the \"wikipedia\" tool for factual questions, and the \"calculator\" tool for any math. Never do arithmetic in your head.\nKeep answers short (2-4 sentences or 3 bullets max). Always end your reply with one short check-your-understanding question about what you just explained.",
+          "returnIntermediateSteps": true
+        }
+      },
+      "id": "098c495d-31bf-4d8b-ae4a-628fae6e7076",
+      "name": "StudyBuddy Agent",
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        352,
+        112
+      ]
+    },
+    {
+      "parameters": {
+        "model": "openai/gpt-oss-120b",
+        "options": {}
+      },
+      "id": "581c94a9-9a77-437f-9e74-eee90d3d0e1e",
+      "name": "Groq Chat Model",
+      "type": "@n8n/n8n-nodes-langchain.lmChatGroq",
+      "typeVersion": 1,
+      "position": [
+        224,
+        336
+      ],
+      "credentials": {
+        "groqApi": {
+          "id": "4ZNZm3A3ZTCknprr",
+          "name": "Groq account"
+        }
+      }
+    },
+    {
+      "parameters": {},
+      "id": "eea32006-d5e2-46e5-8ebe-bb8e708d17ba",
+      "name": "Simple Memory",
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.4,
+      "position": [
+        352,
+        336
+      ]
+    },
+    {
+      "parameters": {},
+      "id": "d8113f2c-788d-4ca6-9d16-df3d8497924e",
+      "name": "wikipedia",
+      "type": "@n8n/n8n-nodes-langchain.toolWikipedia",
+      "typeVersion": 1,
+      "position": [
+        480,
+        336
+      ]
+    },
+    {
+      "parameters": {},
+      "id": "6c43755a-f5b8-438a-bfe7-22c55ec2967c",
+      "name": "calculator",
+      "type": "@n8n/n8n-nodes-langchain.toolCalculator",
+      "typeVersion": 1,
+      "position": [
+        608,
+        336
+      ]
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Chat Trigger": {
+      "main": [
+        [
+          {
+            "node": "StudyBuddy Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Groq Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "StudyBuddy Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Simple Memory": {
+      "ai_memory": [
+        [
+          {
+            "node": "StudyBuddy Agent",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "wikipedia": {
+      "ai_tool": [
+        [
+          {
+            "node": "StudyBuddy Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "calculator": {
+      "ai_tool": [
+        [
+          {
+            "node": "StudyBuddy Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": true
+  },
+  "versionId": "19e4b539-77d9-4750-92d9-71e06d674f80",
+  "meta": {
+    "instanceId": "4f73f3dd97270832a02b02c339da7101bb553ba0bc78b99f4e54ae68753da73a"
+  },
+  "nodeGroups": [],
+  "id": "oQ2lvcSnpOLkCsUW",
+  "tags": []
+}
