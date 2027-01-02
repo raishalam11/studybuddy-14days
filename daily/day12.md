@@ -95,7 +95,7 @@ During the installation and execution process, I learned a few additional things
 
 The exported n8n workflow is available at:
 
-`n8n/day12-intro-workflow.json`
+`n8n/Day12 intro_workflow.json`
 
 ## Key Takeaways
 
