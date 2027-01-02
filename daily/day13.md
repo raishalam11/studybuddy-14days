@@ -15,7 +15,7 @@ I equipped StudyBuddy with three important components:
 
 This was my first experience building an AI Agent using n8n, and it helped me understand how agents make decisions and interact with different tools.
 
-![StudyBuddy AI Agent remembering the conversation](../n8n/n8n_AI_Agent.png)
+![StudyBuddy Day 13 AI Agent](../n8n/Day13%20n8n_AI_Agent.png)
 
 ## Key Concepts Learned
 
