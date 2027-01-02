@@ -9,7 +9,8 @@ Instead of writing code for every task, n8n allows me to connect different nodes
 
 The goal was to understand how AI workflows work in a no-code environment and compare this approach with my previous Python implementation.
 
-([[../Studybuddy_n8n_canvas.png]](https://github.com/raishalam11/studybuddy-14days/blob/main/n8n/Day12_Studybuddy_n8n_canva.png))
+([[../Studybuddy_n8n_canvas.png]]([https://github.com/raishalam11/studybuddy-14days/blob/main/n8n/Day12_Studybuddy_n8n_canva.png](https://github.com/raishalam11/studybuddy-14days/blob/main/n8n/Day12%20n8n_canva.png))
+
 
 ## Key Concepts Learned
 
